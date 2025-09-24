@@ -1,0 +1,11 @@
+defaults:
+  - jepa_medium
+  - _self_
+
+cfg:
+  encoder_cfg:
+    num_layers: 12
+    embedding_dim: 768
+    num_attn_heads: 6
+    
+    gqa_factor: 2

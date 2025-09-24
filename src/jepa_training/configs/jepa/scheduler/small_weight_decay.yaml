@@ -1,0 +1,6 @@
+defaults:
+  - base
+  - _self_
+
+start_wd: 0.025
+final_wd: 0.05

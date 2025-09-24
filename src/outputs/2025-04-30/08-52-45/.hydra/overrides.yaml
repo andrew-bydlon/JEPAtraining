@@ -1,0 +1,2 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA_LayerNorm_NoPacking_Gelu_UseUpProj/model_weights/model_epoch_5_step_20000.safetensors
+- dataset_name=GTZAN

@@ -1,0 +1,8 @@
+_target_: torch_data_loading.audio.feature_extractors.FBankPreProcessor
+_partial_: true
+num_mel_bins: 128
+low_freq: 10
+high_freq: 8000
+pad_to_size: true
+max_audio_length_seconds: ${time_in_seconds}
+path_to_normalization_stats: /home/andrew/Code/DataLoading/src/torch_data_loading/audio/normalization/global_norm_10_8000.safetensor

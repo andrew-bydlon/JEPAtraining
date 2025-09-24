@@ -1,0 +1,22 @@
+defaults:
+  - compile_parameters: enabled
+  - data: probing_datasets
+  - distributed: base
+  - hyperparameters: base
+  - preprocessor: base
+  - _self_
+
+time_in_seconds: 20.495
+model_input_shape: [2048, 128]
+
+dataset_name: ??
+
+paths:
+  path_to_model: ??
+  output_directory: /tmp/training_test/
+  logging_parameters:
+    debug_logging: false
+
+data:
+  data_loader:
+    batch_size: 12

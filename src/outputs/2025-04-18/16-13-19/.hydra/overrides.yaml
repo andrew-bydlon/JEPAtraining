@@ -1,0 +1,3 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsTesting/JepaTrainingWindow20sBaseline/
+- hyperparameters.num_epochs=1
+- hyperparameters.steps_per_epoch=20000

@@ -1,0 +1,3 @@
+_target_: jepa_training.models.causal_conversion.CausalConverter.load
+_partial_: true
+model_path: ${paths.path_to_model}

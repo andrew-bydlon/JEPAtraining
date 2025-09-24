@@ -1,0 +1,6 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/Large_GQA2_UpProj4_BigDocIDmasks_Short_Fix_LowLR_OrgBetas_Longer/
+- model.cfg.encoder_cfg.use_up_proj=4
+- model.cfg.encoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.encoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.encoder_cfg.normalization_type=LayerNorm
+- model.cfg.decoder_cfg.normalization_type=LayerNorm

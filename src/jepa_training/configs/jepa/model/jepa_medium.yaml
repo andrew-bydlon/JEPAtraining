@@ -1,0 +1,31 @@
+_target_: jepa_training.models.jepa.JepaTrainer
+_partial_: true
+num_training_steps: ${hyperparameters.total_accum_steps}
+
+cfg:
+  _target_: jepa_training.models.configs.jepa.JepaConfig
+  
+  encoder_cfg:
+    _target_: jepa_training.models.configs.transformer.VitEncoderConfig
+    audio_input_shape: ${model_input_shape}
+    num_training_steps: ${hyperparameters.total_accum_steps}
+    use_flex_attention: true
+    normalization_type: RMSNorm
+    elementwise_affine: hidden
+    gqa_factor: 2
+    rope_type: RoPE
+    activation_fn: SiLU
+    use_up_proj: false
+    use_pos_conv1d: false
+
+
+  decoder_cfg:
+    _target_: jepa_training.models.configs.transformer.VitDecoderConfig
+    num_layers: 12
+    use_flex_attention: true
+    normalization_type: RMSNorm
+    gqa_factor: 1
+    rope_type: RoPE
+    activation_fn: SiLU
+    use_up_proj: false
+    elementwise_affine: hidden

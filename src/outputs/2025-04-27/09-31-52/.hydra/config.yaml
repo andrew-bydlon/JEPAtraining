@@ -1,0 +1,149 @@
+compile_parameters:
+  mode: default
+data:
+  collate:
+    _target_: torch_data_loading.audio.collate.AudioCollateFunction
+    _partial_: true
+    shaping: nested
+  data_loader:
+    num_workers: 16
+    batch_size: 32
+    max_steps: ${hyperparameters.accum_steps_per_epoch}
+  data_defaults:
+    modality: audio
+    type_of_pipe: unstructured
+    file_filter_name:
+    - - endswith
+      - - .mp3
+        - .wav
+        - .flac
+    rng_seed: 1234
+    parameter_fix: torch
+    backend: null
+    max_audio_length: ${time_in_seconds}
+    max_samples_yielded: 32
+    minimal_audio_length_fraction: 0.064
+  train:
+    combiner: SampleMultiplexer
+    packing: true
+    datasets:
+      Music:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Music/train_no_sync_conflicts.txt
+        sampling_probability: 1.0
+      Movies:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Movies/train.txt
+        sampling_probability: 0.5
+      Series:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Series/train.txt
+        sampling_probability: 0.5
+      AudioSetPartial:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/AudioSetPartial/train.txt
+        sampling_probability: 1.0
+      RandomSoundEvents:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/RandomSoundEvents/train.txt
+        sampling_probability: 1.0
+      AudioCaps:
+        path_to_files: /nvme_cache/MachineLearningDatasets/AudioCaps/train_wds/
+        file_filter_name:
+        - - endswith
+          - - .tar
+        type_of_pipe: webdataset
+        sampling_probability: 0.1
+  dev:
+    data_loader:
+      num_workers: 16
+      batch_size: 64
+      max_steps: ${hyperparameters.dev_steps_per_epoch}
+    defaults:
+      num_iterations: 1
+      shuffle_files: false
+      splitting_approach: split
+    combiner: Multiplexer
+    datasets:
+      Music:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Music/dev_no_sync_conflicts.txt
+      Movies:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Movies/dev.txt
+      Series:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/Series/dev.txt
+      AudioSetPartial:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/AudioSetPartial/dev.txt
+      RandomSoundEvents:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/RandomSoundEvents/dev.txt
+      AudioCaps:
+        path_to_files: /nvme_cache/MachineLearningDatasets/AudioCaps/val_wds/
+        file_filter_name:
+        - - endswith
+          - - .tar
+        type_of_pipe: webdataset
+distributed:
+- TODO
+hyperparameters:
+  steps_per_epoch: 20000
+  num_epochs: 5
+  gradient_accumulation: 1
+  dev_steps_per_epoch: 2000
+  accum_steps_per_epoch: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.gradient_accumulation}}
+  total_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs}}
+  total_accum_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs},${hyperparameters.gradient_accumulation}}
+  gradient_clipping: 1.0
+model:
+  _target_: jepa_training.models.jepa.JepaTrainer
+  _partial_: true
+  num_training_steps: ${hyperparameters.total_accum_steps}
+  cfg:
+    _target_: jepa_training.models.configs.jepa.JepaConfig
+    encoder_cfg:
+      _target_: jepa_training.models.configs.transformer.VitEncoderConfig
+      audio_input_shape: ${model_input_shape}
+      num_training_steps: ${hyperparameters.total_accum_steps}
+      use_flex_attention: true
+      normalization_type: LayerNorm
+      gqa_factor: 2
+      rope_type: RoPE
+      activation_fn: GELU
+      use_up_proj: false
+      use_pos_conv1d: false
+    decoder_cfg:
+      _target_: jepa_training.models.configs.transformer.VitDecoderConfig
+      num_layers: 12
+      use_flex_attention: true
+      normalization_type: LayerNorm
+      gqa_factor: 1
+      rope_type: RoPE
+      activation_fn: GELU
+      use_up_proj: false
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 1.0e-05
+  betas:
+  - 0.9
+  - 0.98
+  weight_decay: 0.025
+  fused: false
+preprocessor:
+  _target_: torch_data_loading.audio.feature_extractors.FBankPreProcessor
+  _partial_: true
+  num_mel_bins: 128
+  low_freq: 10
+  high_freq: 8000
+  pad_to_size: true
+  max_audio_length_seconds: ${time_in_seconds}
+  path_to_normalization_stats: /home/andrew/Code/DataLoading/src/torch_data_loading/audio/normalization/global_norm_10_8000.safetensor
+scheduler:
+  _target_: jepa_training.optimization.scheduler.CosineWeightDecaySchedule
+  _partial_: true
+  pct_start: 0.1
+  total_steps: ${hyperparameters.total_steps}
+  start_lr: 5.0e-06
+  max_lr: 0.0001
+  final_lr: 5.0e-07
+  start_wd: 0.025
+  final_wd: 0.25
+time_in_seconds: 10.255
+model_input_shape:
+- 1024
+- 128
+paths:
+  output_directory: /nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingGQA_ReinitializeWeights_Biases_NoUpProj_GELU

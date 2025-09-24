@@ -1,0 +1,4 @@
+- paths.output_directory=/nvme_cache/MachineLearningModels/JepaTrainingFull10sNoGqaMaskingTokens/
+- model.cfg.encoder_cfg.gqa_factor=1
+- model.cfg.encoder_cfg.use_pos_conv1d=True
+- scheduler.pct_start=0.02

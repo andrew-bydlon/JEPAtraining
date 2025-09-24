@@ -1,0 +1,16 @@
+defaults:
+  - jepa_large_full_attention_10s
+  - _self_
+
+paths:
+  output_directory: /nvme_cache/MachineLearningModels/JepaTrainingWindow/
+
+model:
+  cfg:
+    encoder_cfg:
+      attn_masking:
+        - window
+
+    decoder_cfg:
+      attn_masking:
+        - window

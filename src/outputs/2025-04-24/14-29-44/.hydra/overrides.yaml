@@ -1,0 +1,3 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA_HighLR
+- scheduler.max_lr=5e-4
+- scheduler.start_lr=5e-5

@@ -1,0 +1,3 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModelsAblations/Large_GQA1_UpProj4_BigDocIDmasks_NewLRScheduler/model_weights/model_epoch_10_step_40000.safetensors
+- dataset_name=FSD50K
+- hyperparameters.num_epochs=15

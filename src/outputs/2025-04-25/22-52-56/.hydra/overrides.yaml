@@ -1,0 +1,2 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA_ReinitializeWeights_NoPacking
+- data.train.packing=false

@@ -1,0 +1,4 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsTesting/JepaTrainingWindow20sPosConv1d/
+- hyperparameters.num_epochs=1
+- hyperparameters.steps_per_epoch=20000
+- model.cfg.encoder_cfg.use_pos_conv1d=True

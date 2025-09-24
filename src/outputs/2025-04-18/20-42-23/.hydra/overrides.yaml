@@ -1,0 +1,5 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsTesting/JepaTrainingWindow20sNoRoPE/
+- hyperparameters.num_epochs=1
+- hyperparameters.steps_per_epoch=20000
+- model.cfg.encoder_cfg.rope_type=None
+- model.cfg.decoder_cfg.rope_type=None

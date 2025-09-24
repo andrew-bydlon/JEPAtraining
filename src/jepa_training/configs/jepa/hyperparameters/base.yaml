@@ -1,0 +1,11 @@
+steps_per_epoch: 40000
+num_epochs: 10
+gradient_accumulation: 1
+
+dev_steps_per_epoch: 1000
+
+accum_steps_per_epoch: '${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.gradient_accumulation}}' # (steps * accum)
+total_steps: '${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs}}' # (steps * epochs)
+total_accum_steps: '${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs},${hyperparameters.gradient_accumulation}}' # (steps * epochs * accum)
+
+# gradient_clipping: 1.0

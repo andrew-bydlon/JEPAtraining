@@ -1,0 +1,12 @@
+defaults:
+  - jepa_medium
+  - _self_
+
+cfg:
+  encoder_cfg:
+    num_layers: 32
+    embedding_dim: 1536
+    num_attn_heads: 24
+
+  decoder_cfg:
+    num_layers: 16

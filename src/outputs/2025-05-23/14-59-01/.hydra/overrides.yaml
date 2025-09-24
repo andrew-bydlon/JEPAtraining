@@ -1,0 +1,7 @@
+- paths.output_directory=/nvme_cache/MachineLearningModels/JepaLarge_GQA2_UpProj2_730M_HigherLR_NoElementwise/
+- model.cfg.encoder_cfg.use_up_proj=2
+- model.cfg.decoder_cfg.use_up_proj=2
+- model.cfg.encoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.decoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.decoder_cfg.elementwise_affine=none
+- model.cfg.encoder_cfg.elementwise_affine=none

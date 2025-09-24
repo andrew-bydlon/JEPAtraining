@@ -1,0 +1,18 @@
+defaults:
+  - compile_parameters: enabled
+  - data: probing_datasets
+  - distributed: base
+  - hyperparameters: base
+  - preprocessor: base
+  - _self_
+
+time_in_seconds: 10.255
+model_input_shape: [1024, 128]
+
+dataset_name: ??
+
+paths:
+  path_to_model: ??
+  output_directory: ??  # Determined
+  logging_parameters:
+    debug_logging: false

@@ -1,0 +1,4 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA_NoUpProj_NoQKVbias_LR_DataPipeImprovements
+- model.cfg.encoder_cfg.gqa_factor=1
+- model.cfg.encoder_cfg.use_up_proj=true
+- model.cfg.decoder_cfg.num_layers=16

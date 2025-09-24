@@ -1,0 +1,27 @@
+defaults:
+  - compile_parameters: enabled
+  - data: desktop
+  - distributed: base
+  - hyperparameters: base
+  - model: jepa_medium
+  - optimizer: base
+  - preprocessor: base
+  - scheduler: base
+  - _self_
+
+
+time_in_seconds: 10.255
+model_input_shape: [1024, 128]
+
+hyperparameters:
+  steps_per_epoch: 20000
+  num_epochs: 5
+
+data:
+  data_loader:
+    num_workers: 16
+    batch_size: 32
+  
+
+paths:
+  output_directory: /nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA/

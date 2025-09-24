@@ -1,0 +1,2 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModels/JepaLarge_WindowAttn_GQA2_UpProj4_756M_20s/model_weights/model_epoch_10_step_40000.safetensors
+- dataset_name=MELD

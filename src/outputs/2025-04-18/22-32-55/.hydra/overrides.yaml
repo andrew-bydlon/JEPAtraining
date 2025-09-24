@@ -1,0 +1,2 @@
+- paths.output_directory=/nvme_cache/MachineLearningModels/JepaTrainingWindow20sPosConv1d/
+- model.cfg.encoder_cfg.use_pos_conv1d=True

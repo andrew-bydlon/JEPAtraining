@@ -1,0 +1,110 @@
+compile_parameters:
+  mode: default
+  dynamic: false
+data:
+  collate:
+    _target_: torch_data_loading.audio.collate.AudioCollateFunction
+    _partial_: true
+    shaping: nested
+  data_loader:
+    num_workers: 4
+    batch_size: 4
+    max_steps: ${hyperparameters.accum_steps_per_epoch}
+  data_defaults:
+    modality: audio
+    type_of_pipe: unstructured
+    file_filter_name:
+    - - endswith
+      - - .mp3
+        - .wav
+        - .flac
+    rng_seed: 1234
+    parameter_fix: torch
+    backend: null
+    max_audio_length: ${time_in_seconds}
+    max_samples_yielded: 32
+  train:
+    combiner: SampleMultiplexer
+    packing: true
+    datasets:
+      Music:
+        path_to_files: /home/andrew/Music/MP3/
+        sampling_probability: 1.0
+  dev:
+    defaults:
+      num_iterations: 1
+    combiner: Multiplexer
+    datasets:
+      Movies:
+        path_to_files: /scratch_nvme/MachineLearningDatasets/Movies/
+        sampling_probability: 0.5
+      Series:
+        path_to_files: /scratch_nvme/MachineLearningDatasets/Series/
+        sampling_probability: 0.5
+      AudioSetPartial:
+        path_to_files: /scratch_nvme/MachineLearningDatasets/AudioSet/train-unbal/
+        sampling_probability: 1.0
+      RandomSoundEvents:
+        path_to_files: /scratch_nvme/MachineLearningDatasets/RandomSoundEvents/
+        sampling_probability: 1.0
+      AudioCaps:
+        path_to_files: /scratch_nvme/MachineLearningDatasets/RandomSoundEvents/
+        type_of_pipe: webdataset
+        sampling_probability: 0.1
+distributed:
+- TODO
+hyperparameters:
+  steps_per_epoch: 20000
+  num_epochs: 10
+  gradient_accumulation: 1
+  accum_steps_per_epoch: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.gradient_accumulation}}
+  total_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs}}
+  total_accum_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs},${hyperparameters.gradient_accumulation}}
+model:
+  _target_: jepa_training.model.jepa.JepaTrainer
+  _partial_: true
+  cfg:
+    _target_: jepa_training.model.configs.jepa.JepaConfig
+    encoder_cfg:
+      _target_: jepa_training.model.configs.transformer.VitEncoderConfig
+      audio_input_shape: ${model_input_shape}
+      num_training_steps: ${hyperparameters.total_accum_steps}
+      use_flex_attention: true
+      attn_masking: window_mask
+    decoder_cfg:
+      _target_: jepa_training.model.configs.transformer.VitDecoderConfig
+      num_layers: 12
+      use_flex_attention: true
+      attn_masking: window_mask
+optimizer:
+  _target_: torch.optim.AdamW
+  _partial_: true
+  lr: 1.0e-05
+  betas:
+  - 0.9
+  - 0.98
+  weight_decay: 0.025
+  fused: true
+preprocessor:
+  _target_: torch_data_loading.audio.feature_extractors.FBankPreProcessor
+  _partial_: true
+  num_mel_bins: 128
+  low_freq: 10
+  high_freq: 8000
+  pad_to_size: true
+  max_audio_length_seconds: ${time_in_seconds}
+  path_to_normalization_stats: /home/andrew/Code/DataLoading/src/torch_data_loading/audio/normalization/global_norm_10_8000.safetensor
+scheduler:
+  _target_: torch.optim.lr_scheduler.OneCycleLR
+  _partial_: true
+  total_steps: ${hyperparameters.total_steps}
+  max_lr: 1.0e-05
+  pct_start: 0.1
+  div_factor: 50
+  final_div_factor: 500
+time_in_seconds: 10.255
+model_input_shape:
+- 1024
+- 128
+paths:
+  output_directory: /tmp/training_test/

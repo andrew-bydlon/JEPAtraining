@@ -1,0 +1,3 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModels/JepaLarge_GQA2_UpProj4_730M_HigherLR_NoElementwise/model_weights/model_epoch_10_step_40000.safetensors
+- dataset_name=CochlScene
+- hyperparameters.num_epochs=15

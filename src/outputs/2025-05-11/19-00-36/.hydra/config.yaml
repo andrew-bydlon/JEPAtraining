@@ -1,0 +1,98 @@
+compile_parameters:
+  mode: default
+  dynamic: false
+data:
+  collate:
+    _target_: torch_data_loading.audio.collate.AudioCollateFunction
+    _partial_: true
+    shaping: nested
+  data_loader:
+    num_workers: 4
+    batch_size: 16
+    max_steps: ${hyperparameters.accum_steps_per_epoch}
+  data_defaults:
+    modality: audio
+    type_of_pipe: unstructured
+    file_filter_name:
+    - - endswith
+      - - .mp3
+        - .wav
+        - .flac
+    rng_seed: 1234
+    parameter_fix: torch
+    backend: null
+    max_audio_length: ${time_in_seconds}
+    max_samples_yielded: 32
+    minimal_audio_length: 0.655
+    add_label_pipe: true
+    num_iterations: 1
+    splitting_approach: split
+  train:
+    combiner: Multiplexer
+    packing: false
+    datasets:
+      CochlScene:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/CochlScene/train.txt
+      GTZAN:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/GTZAN/train.txt
+      VocalSounds:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/VocalSounds/train.txt
+  dev:
+    data_loader:
+      num_workers: 4
+      batch_size: 16
+      max_steps: ${hyperparameters.dev_steps_per_epoch}
+    combiner: Multiplexer
+    defaults:
+      num_iterations: 1
+      shuffle_files: false
+    datasets:
+      CochlScene:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/CochlScene/dev.txt
+      GTZAN:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/GTZAN/dev.txt
+      VocalSounds:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/VocalSounds/dev.txt
+  test:
+    data_loader:
+      num_workers: 4
+      batch_size: 16
+      max_steps: 2147483648
+    combiner: Multiplexer
+    datasets:
+      CochlScene:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/CochlScene/test.txt
+      GTZAN:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/GTZAN/test.txt
+      VocalSounds:
+        path_to_files: /nvme_cache/MachineLearningDatasets/Paths/VocalSounds/test.txt
+distributed:
+- TODO
+hyperparameters:
+  steps_per_epoch: 5000
+  num_epochs: 100
+  gradient_accumulation: 1
+  dev_steps_per_epoch: 500
+  accum_steps_per_epoch: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.gradient_accumulation}}
+  total_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs}}
+  total_accum_steps: ${multiply:${hyperparameters.steps_per_epoch},${hyperparameters.num_epochs},${hyperparameters.gradient_accumulation}}
+  gradient_clipping: 2.0
+preprocessor:
+  _target_: torch_data_loading.audio.feature_extractors.FBankPreProcessor
+  _partial_: true
+  num_mel_bins: 128
+  low_freq: 10
+  high_freq: 8000
+  pad_to_size: true
+  max_audio_length_seconds: ${time_in_seconds}
+  path_to_normalization_stats: /home/andrew/Code/DataLoading/src/torch_data_loading/audio/normalization/global_norm_10_8000.safetensor
+time_in_seconds: 10.255
+model_input_shape:
+- 1024
+- 128
+dataset_name: CochlScene
+paths:
+  path_to_model: /nvme_cache/MachineLearningModelsAblations/Large_GQA2_UpProj4_BigDocIDmasks/model_weights/model_epoch_10_step_40000.safetensors
+  output_directory: ??
+  logging_parameters:
+    debug_logging: false

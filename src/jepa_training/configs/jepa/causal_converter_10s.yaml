@@ -1,0 +1,20 @@
+defaults:
+  - jepa_large_full_attention_10s
+  - override model: convert_to_causal
+  - override scheduler: small_weight_decay
+  - _self_
+
+paths:
+  output_directory: /nvme_cache/MachineLearningModels/CausalConversion10s/
+  path_to_model: ??
+
+data:
+  data_loader:
+    batch_size: 8
+  dev:
+    data_loader:
+      batch_size: 32
+
+hyperparameters:
+  steps_per_epoch: 20000
+  num_epochs: 5

@@ -1,0 +1,15 @@
+defaults:
+  - jepa_large_window_attention_10s
+  - _self_
+
+time_in_seconds: 20.495
+model_input_shape: [2048, 128]
+paths:
+  output_directory: /nvme_cache/MachineLearningModels/JepaTrainingWindow20sContextPacking/
+
+hyperparameters:
+  steps_per_epoch: 40000
+
+data:
+  data_loader:
+    batch_size: 8

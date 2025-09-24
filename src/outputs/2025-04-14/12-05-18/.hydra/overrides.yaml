@@ -1,0 +1,2 @@
+- paths.output_directory=/scratch_nvme/ModelTraining/JepaTrainingWindow20sContextPackingFloatConv2dGradScaler/
+- data.data_loader.batch_size=16

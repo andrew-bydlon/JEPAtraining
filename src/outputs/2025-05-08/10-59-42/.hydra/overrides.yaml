@@ -1,0 +1,2 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModelsAblations/JepaTrainingLarge10sFullAttentionPackingNoGQA_NoUpProj_NoQKVbias_LR_DataPipeImprovements_FbankFix_LayerNormOutFix/model_weights/model_epoch_10_step_40000.safetensors
+- dataset_name=CochlScene

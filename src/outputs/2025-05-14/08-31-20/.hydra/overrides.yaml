@@ -1,0 +1,5 @@
+- paths.path_to_model=/nvme_cache/MachineLearningModelsAblations/Large_GQA2_UpProj4_BigDocIDmasks_Short_Fix_LowLR_OrgBetas/model_weights/model_epoch_5_step_20000.safetensors
+- dataset_name=CochlScene
+- hyperparameters.num_epochs=1
+- hyperparameters.steps_per_epoch=10
+- hyperparameters.dev_steps_per_epoch=10

@@ -1,0 +1,6 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/Large_GQA2_UpProj4_BigDocIDmasks_Short_Fix
+- model.cfg.encoder_cfg.gqa_factor=2
+- model.cfg.encoder_cfg.use_up_proj=4
+- model.cfg.encoder_cfg.use_up_proj=4
+- hyperparameters.steps_per_epoch=20000
+- hyperparameters.num_epochs=5

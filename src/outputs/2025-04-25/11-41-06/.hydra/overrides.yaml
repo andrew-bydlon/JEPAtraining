@@ -1,0 +1,4 @@
+- paths.output_directory=/nvme_cache/MachineLearningModelsAblations/JepaTraining10sFullAttentionPackingNoGQA_LRchange_LayerNorm_NoPack/
+- model.cfg.encoder_cfg.normalization_type=LayerNorm
+- model.cfg.decoder_cfg.normalization_type=LayerNorm
+- data.train.packing=False

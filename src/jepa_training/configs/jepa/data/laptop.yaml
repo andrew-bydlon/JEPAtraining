@@ -1,0 +1,105 @@
+collate:
+  _target_: torch_data_loading.audio.collate.AudioCollateFunction
+  _partial_: true
+  shaping: nested
+data_loader:
+  num_workers: 8
+  batch_size: 16
+  max_steps: ${hyperparameters.accum_steps_per_epoch}
+data_defaults:
+  modality: audio
+  file_filter_name:
+  - - endswith
+    - - .tar
+  type_of_pipe: webdataset
+  rng_seed: 1234
+  parameter_fix: torch
+  backend: null
+  max_audio_length: ${time_in_seconds}
+  max_samples_yielded: 32
+  minimal_audio_length: 2.575
+train:
+  combiner: SampleMultiplexer
+  packing: true
+  datasets:
+    AudioSetPartial:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/AudioSet/train/
+      sampling_probability: 1.0
+    RandomSoundEvents:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/RandomSoundEvents/train/
+      sampling_probability: 1.0
+    CochlScene:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/CochlScene/train/
+      sampling_probability: 0.5
+    GTZAN:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/GTZAN/train/
+      sampling_probability: 0.01
+    AudioCaps:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/AudioCaps/train_wds/
+      sampling_probability: 0.1
+    FSD50K:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/FSD50K/train/
+      sampling_probability: 0.1
+    UrbanSound8k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/urbansound8k/train/
+      sampling_probability: 0.1
+    DCaseBioAcoustic:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/dcase_bioacoustic_split/train/
+      sampling_probability: 0.075
+    DCaseBirdVox20k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/dcase_birdVox20k/train/
+      sampling_probability: 0.1
+    FreeField1010:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/freefield1010/train/
+      sampling_probability: 0.05
+    Warblrb10k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/warblrb10k/train/
+      sampling_probability: 0.05
+    BirdSounds:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/BirdSounds/train/
+      sampling_probability: 0.05
+    LibreSpeech:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/LibreSpeech/train/
+      sampling_probability: 0.25
+dev:
+  data_loader:
+    num_workers: 8
+    batch_size: 64
+    max_steps: ${hyperparameters.dev_steps_per_epoch}
+  defaults:
+    num_iterations: 1
+    shuffle_files: false
+    splitting_approach: split
+  combiner: Multiplexer
+  datasets:
+    AudioSetPartial:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/AudioSet/dev/
+    RandomSoundEvents:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/RandomSoundEvents/dev/
+    CochlScene:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/CochlScene/dev/
+    GTZAN:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/GTZAN/dev/
+    AudioCaps:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/AudioCaps/val_wds/
+    FSD50K:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/FSD50K/dev/
+    UrbanSound8k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/urbansound8k/dev/
+    DCaseBioAcoustic:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/dcase_bioacoustic_split/dev/
+    DCaseBirdVox20k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/dcase_birdVox20k/dev/
+      sampling_probability: 0.1
+    FreeField1010:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/freefield1010/dev/
+      sampling_probability: 0.1
+    Warblrb10k:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/warblrb10k/dev/
+      sampling_probability: 0.1
+    BirdSounds:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/BirdSounds/dev/
+      sampling_probability: 0.05
+    LibreSpeech:
+      path_to_files: /Main_NFS/MachineLearningDatasets/Webdatasets/LibreSpeech/dev/
+      sampling_probability: 0.5

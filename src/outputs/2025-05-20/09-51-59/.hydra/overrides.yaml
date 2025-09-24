@@ -1,0 +1,7 @@
+- paths.output_directory=/nvme_cache/MachineLearningModels/JepaLarge_WindowAttn_GQA1_UpProj4_756M_20s/
+- model.cfg.encoder_cfg.gqa_factor=2
+- model.cfg.decoder_cfg.gqa_factor=2
+- model.cfg.encoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.decoder_cfg.rope_type=Llama4ScaledRoPE
+- model.cfg.encoder_cfg.use_up_proj=8
+- model.cfg.decoder_cfg.use_up_proj=8

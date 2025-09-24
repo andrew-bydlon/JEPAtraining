@@ -1,0 +1,17 @@
+defaults:
+  - compile_parameters: enabled
+  - data: desktop
+  - distributed: base
+  - hyperparameters: base
+  - model: jepa_large
+  - optimizer: base
+  - preprocessor: base
+  - scheduler: base
+  - _self_
+
+
+time_in_seconds: 10.255
+model_input_shape: [1024, 128]
+
+paths:
+  output_directory: /nvme_cache/MachineLearningModels/JepaTraining/

@@ -1,0 +1,2 @@
+- dataset_name=CochlScene
+- paths.path_to_model=/nvme_cache/MachineLearningModels/JepaTraining/model_weights/model_epoch_10_step_40000.safetensors
