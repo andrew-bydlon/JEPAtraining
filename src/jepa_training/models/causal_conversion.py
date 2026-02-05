@@ -66,6 +66,7 @@ class AttentionConverter(BaseModel):
             org_config, pretraining=False, current_step=current_step, **factory_kwargs
         )
 
+    @override
     def train(self, mode: bool = True) -> Self:
         super().train(mode=mode)
         self.target_encoder.eval()

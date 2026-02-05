@@ -39,7 +39,7 @@ class VitBaseConfig:
     num_layers: int = 16
     embedding_dim: int = 512
     mlp_dim: Optional[int] = None  # 4 * int(2 * dim / 3) round up to 256
-    use_up_proj: bool | int = True  # Whether to use dual MLP up projections and multiply
+    use_up_proj: bool | int = True  # Whether to use doubled MLP up projections and multiply
     num_attn_heads: int = 8
     qkv_bias: bool = False
     activation_fn: str = "SiLU"

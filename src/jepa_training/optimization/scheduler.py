@@ -53,7 +53,7 @@ class CosineWeightDecaySchedule(lr_scheduler.LRScheduler):
 
     def get_lr(self) -> list[float]:
         if self.last_epoch == 0:
-            return [self.optimizer.param_groups[0]["lr"]]
+            return [x["lr"] for x in self.optimizer.param_groups]
 
         if self.last_epoch < self.flat_warmup_steps:
             new_lr = self.start_lr

@@ -13,8 +13,6 @@ data_defaults:
     - - .tar
   type_of_pipe: webdataset
   rng_seed: 1234
-  parameter_fix: torch
-  backend: null
   max_audio_length: ${time_in_seconds}
   max_samples_yielded: 32
   minimal_audio_length: 2.575

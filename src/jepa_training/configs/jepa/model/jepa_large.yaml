@@ -7,6 +7,8 @@ cfg:
     num_layers: 32
     embedding_dim: 1536
     num_attn_heads: 24
+    use_up_proj: 4
 
   decoder_cfg:
     num_layers: 16
+    use_up_proj: 4

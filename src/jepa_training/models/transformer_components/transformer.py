@@ -97,6 +97,7 @@ class Roformer(Module):
         if isinstance(self.config.use_up_proj, bool):
             use_up_proj = [self.config.use_up_proj] * self.config.num_layers
         else:
+            assert isinstance(self.config.use_up_proj, int), f'config.use_up_proj must be bool or int. Got {type(self.config.use_up_proj)}'
             use_up_proj = [i % self.config.use_up_proj == 0 for i in range(1, self.config.num_layers + 1)]
 
         mlp_up_dim = [2 * mlp_dim if uup else mlp_dim for uup in use_up_proj]
